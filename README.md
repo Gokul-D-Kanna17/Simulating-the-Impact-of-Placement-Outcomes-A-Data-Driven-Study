@@ -1,45 +1,51 @@
-# Simulating the Impact of Backlog Reduction on Placement Outcomes: A Data-Driven Study
+# Campus Placement: Backlog What-If Simulation
 
-- This project analyzes factors contributing to academic backlogs among undergraduate students to support their success and reduce barriers to campus placements. The goal is to identify at-risk students and propose interventions to improve academic outcomes and employability. This is critical because backlogs in India’s campus placement system can disqualify students from job opportunities, affecting their careers and college reputations. Understanding these factors is valuable for educators, policymakers.
+How sensitive is the overall campus placement rate to the share of students with academic backlogs? This project reconstructs the observed placement rate from two student groups and then changes their relative sizes. It is a transparent **scenario analysis**, not a prediction of what a backlog-clearance programme would achieve.
 
-## Project Overview
+**Key result:** In the analysed sample, 471 of 956 records are marked placed (49.27%). Under the notebook's assumption that records moved out of the backlog group take on the observed no-backlog group's placement rate, halving backlog prevalence gives a **61.02% scenario rate**. The 11.75 percentage-point difference follows from that assumption; it is not an observed intervention effect.
 
-A detailed study was conducted on institutional academic and placement data, analyzing the effects of hypothetical backlog reductions and identifying key factors influencing job offers.
+![Observed placement rate and deterministic scenario estimates at 0–50% relative backlog reduction](results/placement_scenarios.svg)
 
-## Features
+## What is being compared?
 
-- **Backlog Impact Simulation** – Models how reducing backlogs changes placement probabilities.
-- **Clear Visualizations** – Trends and effects are shown using graphs and charts.
-- **Scenario Analysis** – What if no one had backlogs? What if backlogs were halved?
-- **All-in-One Notebook** – From loading data to conclusion, it's all in a clean Jupyter notebook.
-- **Actionable Insights** – Strategies suggested to help students improve their placement odds.
-- **Future Scope Ideas** – Suggestions for expansion and additional data exploration.
+| Observed group | Records | Placed | Placement rate |
+| --- | ---: | ---: | ---: |
+| With backlogs | 317 | 6 | 1.89% |
+| Without backlogs | 639 | 465 | 72.77% |
+| Analysed sample | 956 | 471 | 49.27% |
 
-## Requirements
+The analysis starts with 990 available records. The original notebook excludes the serial number, converts marks below 10 using a 9.5 multiplier, caps marks above 100 and drops repeated rows across the remaining fields. The cleaned sample contains 956 records. Identical records are not proof of duplicate people; the reproduction follows the original rule for comparability.
 
-To run this notebook, make sure the following packages are installed:
+The project varies backlog prevalence from 0% to 50% **relative to the observed prevalence**, not by 50 percentage points. At the endpoint, the share with backlogs falls from 33.16% to 16.58%. No student-level outcomes are changed or predicted. See the [scenario table](results/scenario_estimates.csv) for each step.
 
-- pandas
-- numpy
-- matplotlib
-- seaborn
-- skimpy
-- jupyter
+## Methods and checks
 
-## Results
+- [Methodology](docs/methodology.md): the weighted-rate calculation, its assumptions, and an alternative scenario for students assumed to move between groups.
+- [Reproducibility and validation](docs/validation.md): the original result check, the notebook's execution-order issue, and the limits of the verification.
+- [Original notebook](DPA%20Project%20Gokul%20Final%20Report.ipynb) and [original report](docs/What%20if%20Analysis%20Report.pdf): preserved for historical context.
 
-- **Backlogs vs Placements**: A clear negative relationship, more backlogs, fewer placements.
-- **Simulation Insight**: Reducing backlog percentage by 10% boosts placement rates by approximately 2.35%.
-- **Top Predictors**: Number of backlogs, CGPA, and academic discipline played a significant role in predicting placement outcomes.
+This study answers a different question from the separate Campus Placement Predictions project. It changes the group mix to explore aggregate rates; it does not fit a classifier, estimate a causal effect, or recommend decisions about individuals.
 
-## Conclusion
+## Reproduce the results
 
-- Backlogs don’t just delay exams, they delay careers. Reducing them boosts placement odds and helps build institutional reputation.
-- Interventions like skill-building workshops, lenient policies for genuine cases, and mentoring could significantly ease the impact.
-- In short: clear the backlogs, unlock more jobs. Simple, but powerful.
+Use Python 3.12 in a virtual environment. From the repository root:
 
----
+```bash
+python -m pip install -r requirements-analysis.txt
+python analysis/reproduce_scenarios.py --output-dir results
+python -m unittest discover -s tests -v
+```
+
+The runner uses the repository's existing input snapshot and produces aggregate results only. The original notebook and its dependency file are still included, but they are not needed for this command-line reproduction.
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| `analysis/` | Scenario calculation and chart generation |
+| `docs/` | Original report, methodology, and verification notes |
+| `results/` | Aggregate scenario table and figure |
+| `tests/` | Checks against known calculations and the saved notebook values |
+| `data/` | Existing input snapshot |
 
 **Author:** Gokul Kanna Durairaj
-
-**Notebook:** [`DPA Project Gokul Final Report.ipynb`]
